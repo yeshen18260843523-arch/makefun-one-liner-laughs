@@ -1,23 +1,27 @@
+"""A free day, fully booked by anxiety."""
+
 import os
 
-kitchen_confession = (
-    "I bought a plant to brighten my kitchen, and now I apologize to it "
-    "every time I order takeout in front of it."
-)
+CALENDAR_NOTE = "My calendar says 'free day' tomorrow, so naturally I've scheduled worrying about it from nine to five."
 
 
-def deliver_punchline():
-    if not 90 <= len(kitchen_confession) <= 140:
-        raise ValueError("one-liner must stay within 90-140 characters")
-    if kitchen_confession.count(".") != 1 or "plant" not in kitchen_confession:
-        raise ValueError("expected a single sentence about the plant")
-    if kitchen_confession.index("apologize") > kitchen_confession.index("takeout"):
-        raise ValueError("the apology must land before the takeout reveal")
+def check_schedule(text):
+    if not text.startswith("My calendar"):
+        raise ValueError("the joke must open on the calendar")
+    if "nine to five" not in text:
+        raise ValueError("the workday hours went missing")
+    if len(text) > 140:
+        raise ValueError("too long for a one-liner")
+    if text.count("'") != 3:
+        raise ValueError("expected quotes around free day plus the apostrophe in I've")
+
+
+def main():
+    check_schedule(CALENDAR_NOTE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as sink:
-        sink.write(kitchen_confession)
-    print(len(kitchen_confession))
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(CALENDAR_NOTE)
 
 
 if __name__ == "__main__":
-    deliver_punchline()
+    main()
